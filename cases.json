@@ -1,0 +1,125 @@
+[
+  {
+    "title": "Empty discovery",
+    "expected": "No evidence",
+    "input": {
+      "required": [
+        "restore",
+        "replay"
+      ],
+      "results": [],
+      "exit_code": 0,
+      "broken_rejected": true
+    }
+  },
+  {
+    "title": "Partial suite",
+    "expected": "Audit coverage",
+    "input": {
+      "required": [
+        "restore",
+        "replay"
+      ],
+      "results": [
+        [
+          "restore",
+          "pass"
+        ]
+      ],
+      "exit_code": 0,
+      "broken_rejected": true
+    }
+  },
+  {
+    "title": "Broken control",
+    "expected": "Weak test",
+    "input": {
+      "required": [
+        "restore",
+        "replay"
+      ],
+      "results": [
+        [
+          "restore",
+          "pass"
+        ],
+        [
+          "replay",
+          "pass"
+        ]
+      ],
+      "exit_code": 0,
+      "broken_rejected": false
+    }
+  },
+  {
+    "title": "Verified repair",
+    "expected": "Reproduced",
+    "input": {
+      "required": [
+        "restore",
+        "replay"
+      ],
+      "results": [
+        [
+          "restore",
+          "pass"
+        ],
+        [
+          "replay",
+          "pass"
+        ]
+      ],
+      "exit_code": 0,
+      "broken_rejected": true
+    }
+  },
+  {
+    "title": "Repeated name",
+    "expected": "Audit coverage",
+    "input": {
+      "required": [
+        "restore",
+        "replay"
+      ],
+      "results": [
+        [
+          "restore",
+          "pass"
+        ],
+        [
+          "replay",
+          "pass"
+        ],
+        [
+          "restore",
+          "pass"
+        ]
+      ],
+      "exit_code": 0,
+      "broken_rejected": true
+    }
+  },
+  {
+    "title": "Test failed",
+    "expected": "Repair failed",
+    "input": {
+      "required": [
+        "restore",
+        "replay"
+      ],
+      "results": [
+        [
+          "restore",
+          "pass"
+        ],
+        [
+          "replay",
+          "fail"
+        ]
+      ],
+      "exit_code": 1,
+      "broken_rejected": true
+    }
+  }
+]
