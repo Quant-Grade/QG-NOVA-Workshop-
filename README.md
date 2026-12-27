@@ -2,7 +2,7 @@
 
 [Quant-Grade](https://github.com/Quant-Grade)  /  [Field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md)  /  Engineering reference
 
-NOVA Workshop organizes recurring engineering failures around the conditions that exposed them. I built it so the next project can start with a reproducible test instead of a remembered conclusion.
+I’ve seen a green test run that discovered zero tests. NOVA Workshop collects engineering failures, the mechanisms behind them and a way to tell whether a repair actually works.
 
 [**Download the offline demo**](https://raw.githubusercontent.com/Quant-Grade/QG-NOVA-Workshop-/main/demo.html) · [Project ZIP](https://github.com/Quant-Grade/QG-NOVA-Workshop-/archive/refs/heads/main.zip) · [Engineering notes](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/nova-workshop.md)
 
@@ -10,11 +10,9 @@ NOVA Workshop organizes recurring engineering failures around the conditions tha
 
 The reviewed collection maps 227 mechanisms to 20 capabilities. Its 11 repair specifications are proposals. A mechanism earns its place in a new system only when the original failure can be reproduced there.
 
-![Symptom → Mechanism → Control → Retest. Clean exit. No tests found. Require a real check.](docs/decision.svg)
+![Zero results give no evidence. Both tests can pass and still miss the deliberately broken sample.](docs/decision.svg)
 
-**Reference collection · transfer checks.** The design notes describe the wider project. The public exercise isolates one behavior with sample data. Operational inputs and the wider implementation stay private.
-
-NOVA Workshop is an engineering reference assembled from mechanisms found across earlier projects. It connects a failure someone can recognize with the code pattern, the conditions under which it was useful and a test that would expose an incomplete repair.
+In the public example, two passing cases still leave a question. Would those checks catch a deliberately broken implementation? The offline reviewer reads recorded results and the outcome of that control.
 
 ## The zero-test problem
 
@@ -39,9 +37,9 @@ Eleven repair specifications describe what an improved implementation should do.
 
 One collection of 33 engineering notes covers a bridge between two runtimes. Both can expose packages under the same import name. In one Python process the result can depend on which package loaded first. The bridge runs the stages in separate processes, records what crossed the boundary and lets the originating side check the returned result. The lesson travels well to migration work where two versions of a library have to coexist.
 
-## Try the public edition
+## Challenge the repair
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 6 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![Empty discovery — No evidence](art/first.svg)
 
@@ -60,7 +58,7 @@ Compare empty discovery with a partial run. Then change the negative control. Ev
 
 This example evaluates test records. A real transfer also needs an independent rerun on the target runtime.
 
-**Look closer.** Run an empty suite and a suite that lets a deliberately broken sample pass. Both can exit cleanly. Neither demonstrates that the fix works.
+Compare **Empty discovery** with **Broken control**. Only the second case contains both requested results, yet neither qualifies the repair.
 
 ### Run locally
 
